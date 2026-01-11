@@ -9,6 +9,33 @@ const db = new Database(dbPath);
 // Configure XML Parser
 const parser = new XMLParser();
 
+// Nutrient Whitelist
+const NUTRIENT_WHITELIST = new Set([
+  '328',   // Énergie (kcal/100g)
+  '25000', // Protéines (g/100g)
+  '31000', // Glucides (g/100g)
+  '32000', // Sucres (g/100g)
+  '34100', // Fibres alimentaires (g/100g)
+  '40000', // Lipides / Graisses totales (g/100g)
+  '40302', // Acides Gras Saturés (g/100g)
+  '10004', // Sel (g/100g)
+  '60000', // Alcool (g/100g)
+  '10260', // Fer (mg)
+  '10200', // Calcium (mg)
+  '10120', // Magnésium (mg)
+  '10190', // Potassium (mg)
+  '10300', // Zinc (mg)
+  '55100', // Vitamine C (mg)
+  '52100', // Vitamine D (µg)
+  '56600', // Vitamine B12 (µg)
+  '56700', // Vitamine B9 / Folates totaux (µg)
+  '51104', // Vitamine A (µg - Équivalents Rétinol)
+  '53100', // Vitamine E (mg)
+  '40303', // AG Mono-insaturés (g/100g)
+  '40304', // AG Poly-insaturés (g/100g)
+  '75100'  // Cholestérol (mg/100g)
+]);
+
 // Define Paths
 const dataDir = path.join(__dirname, '../app/data');
 const files = {
@@ -108,18 +135,23 @@ function processNutrients() {
   const rows = Array.isArray(items) ? items : [items];
 
   const insert = db.prepare('INSERT INTO nutrients (id, name_fr, name_en) VALUES (?, ?, ?)');
+  let insertedCount = 0;
   const transaction = db.transaction((items) => {
     for (const item of items) {
-      insert.run(
-        String(item.const_code),
-        item.const_nom_fr,
-        item.const_nom_eng
-      );
+      const code = String(item.const_code).trim();
+      if (NUTRIENT_WHITELIST.has(code)) {
+        insert.run(
+          code,
+          item.const_nom_fr,
+          item.const_nom_eng
+        );
+        insertedCount++;
+      }
     }
   });
 
   transaction(rows);
-  console.log(`Inserted ${rows.length} nutrients.`);
+  console.log(`Inserted ${insertedCount} nutrients (filtered from ${rows.length}).`);
 }
 
 function processCompositions() {
@@ -147,21 +179,26 @@ function processCompositions() {
     return parseFloat(val) || 0;
   };
 
+  let insertedCount = 0;
   const transaction = db.transaction((items) => {
     for (const item of items) {
-      const valDisplay = String(item.teneur);
-      const valNum = parseValue(item.teneur);
-      insert.run(
-        String(item.alim_code),
-        String(item.const_code),
-        valDisplay,
-        valNum
-      );
+      const code = String(item.const_code).trim();
+      if (NUTRIENT_WHITELIST.has(code)) {
+        const valDisplay = String(item.teneur);
+        const valNum = parseValue(item.teneur);
+        insert.run(
+          String(item.alim_code),
+          code,
+          valDisplay,
+          valNum
+        );
+        insertedCount++;
+      }
     }
   });
 
   transaction(rows);
-  console.log(`Inserted ${rows.length} composition records.`);
+  console.log(`Inserted ${insertedCount} composition records (filtered from ${rows.length}).`);
 }
 
 init();
