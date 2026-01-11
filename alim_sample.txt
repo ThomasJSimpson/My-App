@@ -1,0 +1,104 @@
+alim_2025_11_03 : 
+<?xml version="1.0" encoding="utf-8" ?>
+<TABLE>
+   <ALIM>
+      <alim_code> 1000 </alim_code>
+      <alim_nom_fr> Pastis </alim_nom_fr>
+      <alim_nom_eng> Pastis (anise-flavoured spirit) </alim_nom_eng>
+      <alim_nom_sci missing=" " />
+      <alim_grp_code> 06 </alim_grp_code>
+      <alim_ssgrp_code> 0603 </alim_ssgrp_code>
+      <alim_ssssgrp_code> 060303 </alim_ssssgrp_code>
+      <facteur_Jones> 6.25 </facteur_Jones>
+   </ALIM>
+   <ALIM>
+      <alim_code> 1001 </alim_code>
+      <alim_nom_fr> Eau de vie de fruits </alim_nom_fr>
+      <alim_nom_eng> Fruit brandy or eau-de-vie </alim_nom_eng>
+      <alim_nom_sci missing=" " />
+      <alim_grp_code> 06 </alim_grp_code>
+      <alim_ssgrp_code> 0603 </alim_ssgrp_code>
+      <alim_ssssgrp_code> 060303 </alim_ssssgrp_code>
+      <facteur_Jones> 6.25 </facteur_Jones>
+   </ALIM>
+</TABLE>
+
+alim_grp_2025_11_03:
+<?xml version="1.0" encoding="utf-8" ?>
+<TABLE>
+   <ALIM_GRP>
+      <alim_grp_code> 01 </alim_grp_code>
+      <alim_grp_nom_fr> entrées et plats composés </alim_grp_nom_fr>
+      <alim_grp_nom_eng> starters and dishes </alim_grp_nom_eng>
+      <alim_ssgrp_code> 0101 </alim_ssgrp_code>
+      <alim_ssgrp_nom_fr> salades composées et crudités </alim_ssgrp_nom_fr>
+      <alim_ssgrp_nom_eng> mixed salads </alim_ssgrp_nom_eng>
+      <alim_ssssgrp_code> 000000 </alim_ssssgrp_code>
+      <alim_ssssgrp_nom_fr> - </alim_ssssgrp_nom_fr>
+      <alim_ssssgrp_nom_eng> - </alim_ssssgrp_nom_eng>
+   </ALIM_GRP>
+   <ALIM_GRP>
+      <alim_grp_code> 01 </alim_grp_code>
+      <alim_grp_nom_fr> entrées et plats composés </alim_grp_nom_fr>
+      <alim_grp_nom_eng> starters and dishes </alim_grp_nom_eng>
+      <alim_ssgrp_code> 0102 </alim_ssgrp_code>
+      <alim_ssgrp_nom_fr> soupes </alim_ssgrp_nom_fr>
+      <alim_ssgrp_nom_eng> soups </alim_ssgrp_nom_eng>
+      <alim_ssssgrp_code> 000000 </alim_ssssgrp_code>
+      <alim_ssssgrp_nom_fr> - </alim_ssssgrp_nom_fr>
+      <alim_ssssgrp_nom_eng> - </alim_ssssgrp_nom_eng>
+   </ALIM_GRP>
+</TABLE>
+
+compo_2025_11_03:
+<?xml version="1.0" encoding="utf-8" ?>
+<TABLE>
+   <COMPO>
+      <alim_code> 1000 </alim_code>
+      <const_code> 327 </const_code>
+      <teneur> 1140 </teneur>
+      <min missing=" " />
+      <max missing=" " />
+      <code_confiance> D </code_confiance>
+      <source_code> 444 </source_code>
+   </COMPO>
+   <COMPO>
+      <alim_code> 1000 </alim_code>
+      <const_code> 328 </const_code>
+      <teneur> 274 </teneur>
+      <min missing=" " />
+      <max missing=" " />
+      <code_confiance> D </code_confiance>
+      <source_code> 444 </source_code>
+   </COMPO>
+</TABLE>
+
+const_2025_11_03:
+<?xml version="1.0" encoding="utf-8" ?>
+<TABLE>
+   <CONST>
+      <const_code> 327 </const_code>
+      <const_nom_fr> Energie, Règlement UE N° 1169/2011 (kJ/100 g) </const_nom_fr>
+      <const_nom_eng> Energy, Regulation EU No 1169/2011 (kJ/100g) </const_nom_eng>
+      <code_INFOODS> ENERC </code_INFOODS>
+   </CONST>
+   <CONST>
+      <const_code> 328 </const_code>
+      <const_nom_fr> Energie, Règlement UE N° 1169/2011 (kcal/100 g) </const_nom_fr>
+      <const_nom_eng> Energy, Regulation EU No 1169/2011 (kcal/100g) </const_nom_eng>
+      <code_INFOODS> ENERC </code_INFOODS>
+   </CONST>
+</TABLE>
+
+sources_2025_11_03:
+<?xml version="1.0" encoding="utf-8" ?>
+<TABLE>
+   <SOURCES>
+      <source_code> 1 </source_code>
+      <ref_citation missing=" " />
+   </SOURCES>
+   <SOURCES>
+      <source_code> 2 </source_code>
+      <ref_citation> Paul AA, Southgate DAT (1978). Composition of Foods. Elsevier, N.Holland Press. </ref_citation>
+   </SOURCES>
+</TABLE>
